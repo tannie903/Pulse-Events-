@@ -1,5 +1,6 @@
 import CategoryBadge from "./CategoryBadge";
 import { IEvent } from "@/lib/types";
+import { DEFAULT_EVENT_IMAGE } from "@/lib/constants";
 
 function formatDateTime(value: string) {
   return new Date(value).toLocaleString("en-US", {
@@ -26,25 +27,15 @@ export default function EventCard({
       }`}
     >
       <div className="relative h-44 w-full overflow-hidden bg-surface-2">
-        {event.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={event.imageUrl}
-            alt={event.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src =
-                "data:image/svg+xml;base64," +
-                btoa(
-                  `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'><rect width='400' height='200' fill='#1c1c2a'/><text x='50%' y='50%' fill='#8a8a9e' font-family='sans-serif' font-size='14' text-anchor='middle'>Image unavailable</text></svg>`
-                );
-            }}
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="font-display text-sm text-muted">Pulse</span>
-          </div>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={event.imageUrl || DEFAULT_EVENT_IMAGE}
+          alt={event.title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = DEFAULT_EVENT_IMAGE;
+          }}
+        />
         <div className="absolute top-3 left-3">
           <CategoryBadge category={event.category} />
         </div>

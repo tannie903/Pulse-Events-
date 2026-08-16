@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { IEvent, EVENT_CATEGORIES } from "@/lib/types";
+import { DEFAULT_EVENT_IMAGE } from "@/lib/constants";
 import CategoryBadge from "./CategoryBadge";
 import CountdownBadge from "./CountdownBadge";
 import EventCard from "./EventCard";
-import EventDetailPanel from "./EventDetailPanel";
+import EventDetailModal from "./EventDetailModal";
 import PulseDivider from "./PulseDivider";
 
 function formatFullDate(value: string) {
@@ -64,18 +65,15 @@ export default function EventsPageClient({ events }: { events: IEvent[] }) {
           >
             <div className="grid grid-cols-1 md:grid-cols-5">
               <div className="relative h-56 bg-surface-2 md:col-span-2 md:h-full">
-                {nextEvent.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={nextEvent.imageUrl}
-                    alt={nextEvent.title}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <span className="font-display text-lg text-muted">Pulse</span>
-                  </div>
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={nextEvent.imageUrl || DEFAULT_EVENT_IMAGE}
+                  alt={nextEvent.title}
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = DEFAULT_EVENT_IMAGE;
+                  }}
+                />
               </div>
               <div className="flex flex-col justify-center gap-4 p-6 md:col-span-3 md:p-10">
                 <div className="flex items-center gap-3">
@@ -91,7 +89,7 @@ export default function EventsPageClient({ events }: { events: IEvent[] }) {
                 </p>
                 <CountdownBadge time={String(nextEvent.time)} />
                 <span className="mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-accent-cyan">
-                  View details ↓
+                  View details
                 </span>
               </div>
             </div>
@@ -179,12 +177,9 @@ export default function EventsPageClient({ events }: { events: IEvent[] }) {
           </>
         )}
 
-        {selected ? (
-          <div className="mt-8">
-            <EventDetailPanel event={selected} onClose={() => setSelected(null)} />
-          </div>
-        ) : null}
       </section>
+
+      {selected ? <EventDetailModal event={selected} onClose={() => setSelected(null)} /> : null}
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { IEvent } from "@/lib/types";
+import { DEFAULT_EVENT_IMAGE } from "@/lib/constants";
 import CategoryBadge from "./CategoryBadge";
 import Modal from "./Modal";
 import EventForm, { EventFormValues } from "./EventForm";
@@ -166,19 +167,15 @@ export default function AdminDashboardClient({ initialEvents }: { initialEvents:
                 className="flex flex-col gap-3 rounded-2xl border border-border bg-[#935073] p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  {event.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={event.imageUrl}
-                      alt=""
-                      className="h-14 w-14 shrink-0 rounded-lg object-cover bg-black/15"
-                      onError={(e) => ((e.target as HTMLImageElement).style.visibility = "hidden")}
-                    />
-                  ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-black/15 text-xs text-white/80">
-                      —
-                    </div>
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={event.imageUrl || DEFAULT_EVENT_IMAGE}
+                    alt=""
+                    className="h-14 w-14 shrink-0 rounded-lg object-cover bg-black/15"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = DEFAULT_EVENT_IMAGE;
+                    }}
+                  />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate font-medium text-white">{event.title}</p>
