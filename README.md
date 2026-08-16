@@ -7,7 +7,7 @@
 Built as an assignment for the MSc Society Web Development Team.
 
 **Live demo:** https://pulse-events-khaki.vercel.app
-**Repo:** _add your GitHub URL here_
+**Repo:** https://github.com/tannie903/Pulse-Events-
 
 **Admin demo credentials:**
 - Email: `admin@pulse.college`
