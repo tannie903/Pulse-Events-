@@ -272,3 +272,5 @@ export default function AdminDashboardClient({ initialEvents }: { initialEvents:
     </div>
   );
 }
+
+// test
